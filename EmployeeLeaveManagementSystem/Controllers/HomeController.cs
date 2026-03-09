@@ -1,6 +1,4 @@
-using EmployeeLeaveManagementSystem.Models;
 using Microsoft.AspNetCore.Mvc;
-using System.Diagnostics;
 
 namespace EmployeeLeaveManagementSystem.Controllers
 {
@@ -8,18 +6,18 @@ namespace EmployeeLeaveManagementSystem.Controllers
     {
         public IActionResult Index()
         {
-            return View();
-        }
+            var role = HttpContext.Session.GetString("Role");
 
-        public IActionResult Privacy()
-        {
-            return View();
-        }
+            if (!string.IsNullOrEmpty(role))
+            {
+                if (role == "Admin")
+                    return RedirectToAction("Dashboard", "Admin");
 
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
-        {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+                return RedirectToAction("Dashboard", "Employee");
+            }
+
+            // Not logged in: send to login page
+            return RedirectToAction("Login", "Auth");
         }
     }
 }

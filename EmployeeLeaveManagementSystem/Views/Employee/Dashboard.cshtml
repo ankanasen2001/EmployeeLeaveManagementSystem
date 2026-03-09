@@ -1,0 +1,56 @@
+﻿@{
+    ViewData["Title"] = "Employee Dashboard";
+}
+
+<div class="container">
+    <div class="row mt-5">
+        <div class="col-12">
+            <h1 class="display-4">Employee Dashboard</h1>
+        </div>
+    </div>
+    <div class="row">
+
+        <div class="col-md-4">
+            <div class="card text-center border-primary">
+                <div class="card-body">
+                    <h5 class="card-title">Total Leaves</h5>
+                    <h3>@ViewBag.Total</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card text-center border-warning">
+                <div class="card-body">
+                    <h5 class="card-title">Pending Requests</h5>
+                    <h3>@ViewBag.Pending</h3>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <br />
+
+    <div class="row">
+
+        <div class="col-md-3">
+            <a class="btn btn-primary w-100" href="/Employee/ApplyLeave">
+                Apply Leave
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a class="btn btn-success w-100" href="/Employee/MyLeaves">
+                View My Leaves
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a class="btn btn-danger w-100" href="/Auth/Logout">
+                Logout
+            </a>
+        </div>
+
+    </div>
+</div>

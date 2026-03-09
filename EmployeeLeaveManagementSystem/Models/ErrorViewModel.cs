@@ -1,4 +1,4 @@
-namespace EmployeeLeaveManagementSystem.Models
+﻿namespace EmployeeLeaveManagementSystem.Models
 {
     public class ErrorViewModel
     {

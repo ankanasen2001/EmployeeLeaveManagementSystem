@@ -1,0 +1,43 @@
+﻿@model EmployeeLeaveManagementSystem.Models.LeaveRequest
+
+@{
+    ViewData["Title"] = "Apply Leave";
+}
+<div class="container-fluid bg-white border-bottom">
+    <div class="d-flex justify-content-start py-2 px-3">
+        <a class="nav-link" asp-controller="Employee" asp-action="Dashboard">Go to Dashboard</a>
+    </div>
+</div>
+<h1>Apply Leave</h1>
+
+<form asp-action="ApplyLeave" method="post" class="row g-3">
+    @Html.AntiForgeryToken()
+
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+
+    <div class="col-md-6">
+        <label asp-for="FromDate" class="form-label"></label>
+        <input asp-for="FromDate" type="date" class="form-control" />
+        <span asp-validation-for="FromDate" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="ToDate" class="form-label"></label>
+        <input asp-for="ToDate" type="date" class="form-control" />
+        <span asp-validation-for="ToDate" class="text-danger"></span>
+    </div>
+
+    <div class="col-12">
+        <label asp-for="Reason" class="form-label"></label>
+        <textarea asp-for="Reason" class="form-control"></textarea>
+        <span asp-validation-for="Reason" class="text-danger"></span>
+    </div>
+
+    <div class="col-12">
+        <button type="submit" class="btn btn-primary">Submit</button>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

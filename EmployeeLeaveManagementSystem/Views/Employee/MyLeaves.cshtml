@@ -1,0 +1,28 @@
+﻿@model List<EmployeeLeaveManagementSystem.Models.LeaveRequest>
+<div class="container-fluid bg-white border-bottom">
+    <div class="d-flex justify-content-start py-2 px-3">
+        <a class="nav-link" asp-controller="Employee" asp-action="Dashboard">Go to Dashboard</a>
+    </div>
+</div>
+<h2>My Leaves</h2>
+
+<table class="table">
+
+    <tr>
+        <th>From</th>
+        <th>To</th>
+        <th>Reason</th>
+        <th>Status</th>
+    </tr>
+
+    @foreach (var leave in Model)
+    {
+        <tr>
+            <td>@leave.FromDate</td>
+            <td>@leave.ToDate</td>
+            <td>@leave.Reason</td>
+            <td>@leave.Status</td>
+        </tr>
+    }
+
+</table>

@@ -1,0 +1,47 @@
+﻿@model IEnumerable<EmployeeLeaveManagementSystem.Models.Employee>
+
+@{
+    ViewData["Title"] = "Employees";
+}
+<div class="container-fluid bg-white border-bottom">
+    <div class="d-flex justify-content-start py-2 px-3">
+        <a class="nav-link" asp-controller="Admin" asp-action="Dashboard">Go to Dashboard</a>
+    </div>
+</div>
+<h1>Employees</h1>
+
+<p><a asp-action="AddEmployee" class="btn btn-primary">Add Employee</a></p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Active</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Email</td>
+                <td>@item.Role</td>
+                <td>@(item.IsActive ? "Yes" : "No")</td>
+                <td>
+                    <a asp-action="EditEmployee" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+
+                    <form asp-action="ToggleActive" method="post" asp-route-id="@item.Id" style="display:inline">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@item.Id" />
+                        <button type="submit" class="btn btn-sm @(item.IsActive ? "btn-warning" : "btn-success")">
+                            @(item.IsActive ? "Deactivate" : "Activate")
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
